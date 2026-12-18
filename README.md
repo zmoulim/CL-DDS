@@ -102,6 +102,20 @@ save_versions()                       # writes session_info_v2.txt
 
 ## Reference values
 
+## Version 2.1 (second revision, December 2026)
+
+`safeguard_check.R` re-runs the power specification on the simulated triangles
+of `simulation_v2.R` (same seeds) with a safeguard: the development factor implied
+by the power specification is truncated to the range of the individual factors
+observed at that age. It also applies the safeguard to the twelve ChainLadder triangles.
+
+Usage (in the folder containing `sim_v2_raw.csv`):
+
+    source("CL_DDS_v2_3.R"); source("simulation_v2.R"); source("safeguard_check.R")
+    res <- run_safeguard_check(cores = 6)
+
+Outputs: `safeguard_table8.csv`, `safeguard_extremes.csv`, `safeguard_twelve.csv`
+(results reported in Section 4.6 of the paper).
 | Triangle | Decision | Chain-Ladder reserve | CL-DDS reserve |
 | RAA | Local | 52,135 | 61,920 |
 | USAApaid | Structural (mean) | 1,964,890 | 1,564,076 (power specification) |
